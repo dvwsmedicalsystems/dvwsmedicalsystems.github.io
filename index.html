@@ -1,40 +1,663 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DVWS Medical Systems | Next-Gen DICOM & Imaging Solutions</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <title>DVWS Medical Systems | Enterprise DICOM, PACS & Imaging Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
         :root {
             --primary: #0284c7;
             --primary-dark: #0369a1;
+            --primary-light: #e0f2fe;
             --accent: #06b6d4;
-            --dark-bg: #0f172a;
-            --card-bg: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border: #334155;
-            --success: #10b981;
+            --dark: #090d16;
+            --dark-surface: #0f172a;
+            --dark-card: #1e293b;
+            --gray-light: #f8fafc;
+            --gray-text: #64748b;
+            --border: #e2e8f0;
+            --border-dark: #334155;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            --shadow-glow: 0 0 35px rgba(2, 132, 199, 0.15);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--dark-bg);
-            color: var(--text-main);
+            background-color: #ffffff;
+            color: #1e293b;
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        header {
-            background: rgba(15, 23, 42, 0.85);
+        /* Top Notification Bar */
+        .top-bar {
+            background: var(--dark);
+            color: #94a3b8;
+            font-size: 0.8rem;
+            padding: 0.45rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #38bdf8;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 8%;
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
             position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+        }
+
+        .logo span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background: var(--dark);
+            color: #ffffff !important;
+            padding: 0.65rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 600 !important;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .btn-nav:hover {
+            background: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5.5rem 8% 5rem;
+            text-align: center;
+            background: radial-gradient(circle at 50% -10%, #e0f2fe 0%, #ffffff 75%);
+            position: relative;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #bae6fd;
+            padding: 0.4rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1.8rem;
+            box-shadow: var(--shadow-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .hero h1 {
+            font-size: 3.4rem;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -1.5px;
+            line-height: 1.15;
+            max-width: 900px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--gray-text);
+            max-width: 720px;
+            margin: 0 auto 2.8rem;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 0.9rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px -5px rgba(2, 132, 199, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: var(--dark);
+            padding: 0.9rem 1.8rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-light);
+            border-color: #cbd5e1;
+        }
+
+        /* Metrics Bar */
+        .metrics-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 3rem 8%;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: #ffffff;
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-item h4 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.2rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .metric-item p {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray-text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Ecosystem Section */
+        .products-section {
+            padding: 6rem 8%;
+            background: var(--gray-light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header .sub-badge {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 2.8rem 2.2rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            border-color: #bae6fd;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.8rem;
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .icon-workstation { background: #e0f2fe; color: #0284c7; }
+        .icon-webpacs { background: #e0e7ff; color: #4338ca; }
+        .icon-smart { background: #ccfbf1; color: #0f766e; }
+
+        .platform-badge {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 0.35rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .product-card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .product-card p {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .feature-box {
+            background: #f8fafc;
+            border: 1px solid #f1f5f9;
+            border-radius: var(--radius-md);
+            padding: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-box ul {
+            list-style: none;
+        }
+
+        .feature-box li {
+            font-size: 0.88rem;
+            color: #334155;
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .feature-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-box li i {
+            color: #0284c7;
+            font-size: 0.85rem;
+        }
+
+        .card-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #f1f5f9;
+            color: var(--dark);
+            text-decoration: none;
+            padding: 0.85rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: 0.2s;
+        }
+
+        .product-card:hover .card-btn {
+            background: var(--dark);
+            color: #ffffff;
+        }
+
+        /* Workflows / Feature Highlights */
+        .workflow-section {
+            padding: 6rem 8%;
+            background: #ffffff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3.5rem;
+        }
+
+        .feature-item {
+            border-left: 3px solid var(--primary);
+            padding-left: 1.5rem;
+        }
+
+        .feature-item h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-item p {
+            font-size: 0.92rem;
+            color: var(--gray-text);
+        }
+
+        /* Contact & CTA Section */
+        .cta-section {
+            padding: 5rem 8%;
+            background: var(--dark);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cta-content h2 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-content p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-card-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            display: inline-flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .email-display {
+            font-family: 'JetBrains Mono', monospace;
+            color: #38bdf8;
+            font-size: 1.05rem;
+            background: rgba(56, 189, 248, 0.1);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #060911;
+            color: #64748b;
+            padding: 3rem 8%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.88rem;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        .footer-brand {
+            font-weight: 700;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.3rem; }
+            .nav-links { display: none; }
+            .top-bar { flex-direction: column; gap: 4px; text-align: center; }
+            .cta-content h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Status Bar -->
+    <div class="top-bar">
+        <div class="status-pill">
+            <span class="pulse-dot"></span> DICOM 3.0 / HL7 COMPLIANT ARCHITECTURE
+        </div>
+        <div>
+            <span>Direct Support: dvws.systems@protonmail.com</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-square-virus"></i>
+            </div>
+            <div>DVWS <span>Medical</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#solutions">Products</a></li>
+            <li><a href="#architecture">Standards</a></li>
+            <li><a href="#contact" class="btn-nav">Connect With Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-tag">
+            <i class="fa-solid fa-shield-halved"></i> Enterprise Medical Imaging
+        </div>
+        <h1>Next-Generation <span>DICOM & PACS</span> Diagnostic Architecture</h1>
+        <p>A unified diagnostic ecosystem purpose-built for high-throughput radiology centers, modern hospital wards, and diagnostic printing environments.</p>
+        <div class="hero-actions">
+            <a href="#solutions" class="btn-primary">
+                Explore Software Suite <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#contact" class="btn-secondary">
+                <i class="fa-solid fa-file-medical"></i> Technical Support
+            </a>
+        </div>
+    </section>
+
+    <!-- Operational Metrics -->
+    <div class="metrics-bar">
+        <div class="metric-item">
+            <h4>DICOM 3.0</h4>
+            <p>Full Protocol Standards</p>
+        </div>
+        <div class="metric-item">
+            <h4>100% Native</h4>
+            <p>Multi-Modality Support</p>
+        </div>
+        <div class="metric-item">
+            <h4>0-Footprint</h4>
+            <p>Web Browser Streaming</p>
+        </div>
+        <div class="metric-item">
+            <h4>Paper & Film</h4>
+            <p>Calibrated DICOM Print</p>
+        </div>
+    </div>
+
+    <!-- Unified Software Suite -->
+    <section class="products-section" id="solutions">
+        <div class="section-header">
+            <span class="sub-badge">DVWS Product Suite</span>
+            <h2>Three Solutions, One Diagnostic Standard</h2>
+        </div>
+
+        <div class="grid">
+            <!-- 1. DVWS Workstation -->
+            <div class="product-card">
+                <div class="card-top">
+                    <div class="icon-box icon-workstation">
+                        <i class="fa-solid fa-desktop"></i>
+                    </div>
+                    <span class="platform-badge">Desktop (Win)</span>
+                </div>
+                <h3>DVWS Workstation</h3>
+                <p>Enterprise-grade diagnostic workstation designed for X-ray/CT/MRI processing, precision calibration, and medical film printing.</p>
+                <div class="feature-box">
+                    <ul>
+                        <li><i class="fa-solid fa-circle-check"></i> True-Size Multi-Format Print Layouts</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Window/Level, Angle & Cobb Measurements</li>
+                        <li><i class="fa-solid fa-circle-check"></i> CR, DR, CT & MRI Modality Store SCU/SCP</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Paper & DICOM Film Engine Support</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="card-btn">Deploy Workstation <i class="fa-solid fa-chevron-right"></i></a>
+            </div>
+
+            <!-- 2. DVWS WebPACS -->
+            <div class="product-card">
+                <div class="card-top">
+                    <div class="icon-box icon-webpacs">
+                        <i class="fa-solid fa-cloud"></i>
+                    </div>
+                    <span class="platform-badge">Web Portal</span>
+                </div>
+                <h3>DVWS WebPACS</h3>
+                <p>Zero-footprint web browser diagnostic portal engineered for secure remote reporting, cloud archival, and multi-site physician access.</p>
+                <div class="feature-box">
+                    <ul>
+                        <li><i class="fa-solid fa-circle-check"></i> Instant Browser Diagnostic Rendering</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Encrypted Multi-Hospital Sharing</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Integrated Radiologist Reporting Tools</li>
+                        <li><i class="fa-solid fa-circle-check"></i> High-Speed Data Streaming Pipeline</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="card-btn">Access WebPACS <i class="fa-solid fa-chevron-right"></i></a>
+            </div>
+
+            <!-- 3. DVWS Smart -->
+            <div class="product-card">
+                <div class="card-top">            position: sticky;
             top: 0;
             z-index: 100;
             border-bottom: 1px solid var(--border);
